@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFeed | Alimentación Inteligente y Sustentable</title>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181b22;
+            --bg-card-hover: #20242e;
+            --brand-yellow: #ffd166;
+            --brand-blue: #4671d1;
+            --text-main: #f4f4f6;
+            --text-muted: #9ca3af;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVEGACIÓN GLASSMORPHISM */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--brand-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .brand-logo img, .brand-logo svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--brand-yellow);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--brand-yellow);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--brand-yellow), #f4b942);
+            color: #0f1115;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+        }
+
+        /* SECCIÓN PRINCIPAL (HERO ASIMÉTRICO) */
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 80px 6% 60px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(70, 113, 209, 0.15);
+            border: 1px solid rgba(70, 113, 209, 0.4);
+            color: #8ab4f8;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 span {
+            background: linear-gradient(90deg, var(--brand-yellow), #8ab4f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-bottom: 36px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .btn-primary {
+            background: var(--brand-blue);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 10px 25px rgba(70, 113, 209, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #5682e3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 15px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.25s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .metric h4 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--brand-yellow);
+        }
+
+        .metric p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* TARJETA VISUAL DEL PERRO FELIZ */
+        .hero-visual {
+            position: relative;
+        }
+
+        .glow-effect {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--brand-blue);
+            filter: blur(120px);
+            opacity: 0.35;
+            top: 10%;
+            right: 10%;
+            z-index: 0;
+        }
+
+        .dog-showcase {
+            position: relative;
+            z-index: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .dog-showcase img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: rgba(24, 27, 34, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            padding: 16px 22px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .floating-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 209, 102, 0.15);
+            color: var(--brand-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* SECCIÓN BENTO GRID (BENEFICIOS) */
+        .section {
+            max-width: 1280px;
+            margin: 100px auto;
+            padding: 0 6%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header span {
+            color: var(--brand-yellow);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-header h3 {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 12px 0 16px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 32px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 209, 102, 0.4);
+        }
+
+        .bento-card.featured {
+            background: linear-gradient(145deg, #1d263b, #141926);
+            border-color: rgba(70, 113, 209, 0.4);
+        }
+
+        .bento-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        .bento-card h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* SECCIÓN TECNOLOGÍA + CONSOLA INTERACTIVA */
+        .tech-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 48px;
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 18px;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .terminal-window {
+            background: #0a0c10;
+            border: 1px solid #2a2f3a;
+            border-radius: 16px;
+            overflow: hidden;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .terminal-bar {
+            background: #161920;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #2a2f3a;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        .terminal-body {
+            padding: 24px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        .code-comment { color: #6b7280; }
+        .code-keyword { color: #8ab4f8; }
+        .code-val { color: var(--brand-yellow); }
+
+        .btn-test {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 209, 102, 0.15);
+            border: 1px solid var(--brand-yellow);
+            color: var(--brand-yellow);
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-test:hover {
+            background: var(--brand-yellow);
+            color: #000;
+        }
+
+        /* SECCIÓN PRECIO ÚNICO */
+        .pricing-wrapper {
+            background: linear-gradient(135deg, #1b2234 0%, #13161f 100%);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            border-radius: 28px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .checklist li span {
+            color: var(--brand-yellow);
+            font-weight: bold;
+        }
+
+        .price-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 36px;
+            text-align: center;
+        }
+
+        .price-amount {
+            font-size: 54px;
+            font-weight: 900;
+            color: var(--brand-yellow);
+            line-height: 1;
+            margin: 16px 0 8px;
+        }
+
+        .price-amount small {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 50px 6%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 960px) {
+            .hero, .bento-grid, .tech-split, .pricing-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 { font-size: 38px; }
+            .checklist { grid-template-columns: 1fr; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <a href="#" class="brand">
+            <div class="brand-logo">
+                <!-- Logo SVG fiel a tu diseño original -->
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#000"/>
+                    <path d="M12 5 H82 Q92 25 88 32 H65 A22 22 0 1 0 50 53 Q62 72 52 95 H26 Q42 62 5 42 V34 Q24 22 12 5 Z" fill="#ffd166"/>
+                    <circle cx="50" cy="31" r="21" fill="#000"/>
+                    <path d="M84 5 H95 V46 H56 A22 22 0 0 0 71 32 H88 Q90 20 84 5 Z" fill="#4671d1"/>
+                    <path d="M55 49 H95 V95 H54 Q63 72 55 49 Z" fill="#fff"/>
+                    <line x1="59" y1="72" x2="84" y2="72" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>SmartFeed</h1>
+                <span>Eco-Hardware Pet Tech</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#propuesta">Propuesta</a>
+            <a href="#arquitectura">Arquitectura</a>
+            <a href="#inversion">Adquirir</a>
+        </nav>
+
+        <a href="#inversion" class="btn-nav">Ordenar • $699</a>
+    </header>
+
+    <!-- PORTADA PRINCIPAL -->
+    <section class="hero">
+        <div>
+            <div class="pill-badge">🌱 Ingeniería Sustentable + Cuidado Animal</div>
+            <h2>Nutrición automatizada para tu perro, <span>hecha con conciencia.</span></h2>
+            <p>Transformamos polímeros reciclados y electrónica programable en un dispensador inteligente de bajo costo. Mantén la rutina alimenticia de tu mejor amigo sin importar qué tan ocupado esté tu día.</p>
+            
+            <div class="hero-actions">
+                <a href="#inversion" class="btn-primary">Obtener SmartFeed — $699 MXN</a>
+                <a href="#arquitectura" class="btn-secondary">Explorar sistema</a>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <h4>$699</h4>
+                    <p>Inversión única (MXN)</p>
+                </div>
+                <div class="metric">
+                    <h4>100%</h4>
+                    <p>Chasis reciclado</p>
+                </div>
+                <div class="metric">
+                    <h4>24/7</h4>
+                    <p>Precisión cronometrada</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="glow-effect"></div>
+            <div class="dog-showcase">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="Perro feliz esperando su comida">
+                <div class="floating-card">
+                    <div class="floating-icon">🐾</div>
+                    <div>
+                        <strong style="display:block; font-size: 14px;">Ración servida a tiempo</strong>
+                        <span style="font-size: 12px; color: var(--text-muted);">Controlado por reloj interno RTC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPUESTA DE VALOR (BENTO GRID) -->
+    <section id="propuesta" class="section">
+        <div class="section-header">
+            <span>Por qué SmartFeed</span>
+            <h3>Diseñado para el bienestar de tu mascota y el planeta</h3>
+            <p>Replanteamos los dispensadores automáticos convencionales eliminando sobrecostos innecesarios y apostando por la economía circular.</p>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-icon">♻️</div>
+                <h4>Segunda vida al plástico</h4>
+                <p>Cada carcasa está fabricada a partir de materiales recuperados y procesados para ofrecer resistencia estructural, higiene y un impacto ambiental mínimo.</p>
+            </div>
+
+            <div class="bento-card featured">
+                <div class="bento-icon">💸</div>
+                <h4>Accesibilidad real</h4>
+                <p>Mientras otras marcas superan los $2,500 MXN, nuestra arquitectura optimizada permite ofrecer un equipo completo y funcional por solo <strong>$699 MXN</strong>.</p>
+            </div>
+
+            <div class="bento-card">
+                <div class="bento-icon">🔋</div>
+                <h4>Autonomía sin internet</h4>
+                <p>No depende de redes Wi-Fi inestables ni aplicaciones complejas. Su reloj interno mantiene tus horarios guardados incluso ante cortes de energía.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARQUITECTURA INTERNA -->
+    <section id="arquitectura" class="section">
+        <div class="tech-split">
+            <div>
+                <span style="color: var(--brand-yellow); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">Hardware Abierto</span>
+                <h3 style="font-size: 32px; margin: 10px 0 24px;">Tres módulos sincronizados con exactitud</h3>
+                
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h4 style="font-size: 17px;">Cronómetro RTC DS1307</h4>
+                            <p style="color: var(--text-muted); font-size: 14px;">Lleva el registro exacto de hora y minutos mediante una celda de respaldo independiente.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h4 style="font-size: 17px;">Microcontrolador Arduino</h4>
+                            <p style="color: var(--text-muted); font-size: 14px;">Procesa tus horarios configurados y coordina el momento exacto de liberación.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h4 style="font-size: 17px;">Compuerta Servomotor</h4>
+                            <p style="color: var(--text-muted); font-size: 14px;">Desplaza el mecanismo dosificador suavemente para servir la porción ideal sin atascos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSOLA INTERACTIVA -->
+            <div class="terminal-window">
+                <div class="terminal-bar">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <span style="font-size: 12px; color: #888; margin-left: 8px;">smartfeed_firmware.ino</span>
+                </div>
+                <div class="terminal-body">
+                    <p class="code-comment">// Parámetros de dosificación diaria</p>
+                    <p><span class="code-keyword">const int</span> HORA_COMIDA = <span class="code-val">8</span>;</p>
+                    <p><span class="code-keyword">const int</span> MINUTO_COMIDA = <span class="code-val">30</span>;</p>
+                    <p><span class="code-keyword">int</span> anguloCompuerta = <span class="code-val" id="servo-angle">0</span>; <span class="code-comment">// Cerrado</span></p>
+                    <br>
+                    <p id="status-log" style="color: #4ade80;">> Sistema en espera. Reloj sincronizado.</p>
+                    
+                    <button class="btn-test" onclick="simularDispensado()">▶ Probar mecanismo ahora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRECIO Y COMPRA -->
+    <section id="inversion" class="section">
+        <div class="pricing-wrapper">
+            <div>
+                <span style="color: var(--brand-yellow); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px;">Edición de Lanzamiento</span>
+                <h3 style="font-size: 34px; margin: 10px 0 16px;">Todo incluido, listo para conectar y usar</h3>
+                <p style="color: var(--text-muted);">Recibe tu dispensador ensamblado, calibrado y fabricado con materiales ecológicos de alta durabilidad.</p>
+
+                <ul class="checklist">
+                    <li><span>✓</span> Cuerpo principal de material reciclado</li>
+                    <li><span>✓</span> Placa Arduino preprogramada</li>
+                    <li><span>✓</span> Reloj DS1307 con batería incluida</li>
+                    <li><span>✓</span> Servomotor dosificador instalado</li>
+                    <li><span>✓</span> Cable USB de alimentación y datos</li>
+                    <li><span>✓</span> Manual rápido de ajuste horario</li>
+                </ul>
+            </div>
+
+            <div class="price-card">
+                <span style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Pago Único</span>
+                <div class="price-amount">$699 <small>MXN</small></div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;">Sin mensualidades ni costos ocultos</p>
+                <a href="mailto:contacto@smartfeed.mx?subject=Pedido%20SmartFeed" class="btn-primary" style="display: block; width: 100%;">Reservar mi unidad</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>SmartFeed</strong> — Tecnología accesible y sustentable para mascotas.</p>
+        <p style="margin-top: 8px;">Tepic, Nayarit, México • contacto@smartfeed.mx • © 2026</p>
+    </footer>
+
+    <script>
+        function simularDispensado() {
+            const angleEl = document.getElementById('servo-angle');
+            const logEl = document.getElementById('status-log');
+            
+            angleEl.textContent = '90';
+            logEl.style.color = '#ffd166';
+            logEl.textContent = '> ¡Hora alcanzada! Sirviendo croquetas...';
+            
+            setTimeout(() => {
+                angleEl.textContent = '0';
+                logEl.style.color = '#4ade80';
+                logEl.textContent = '> Ración completada. Compuerta sellada.';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
